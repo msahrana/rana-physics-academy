@@ -37,6 +37,7 @@ export const extractImage = (value: unknown): string | null => {
     if (Array.isArray(value)) {
         for (const item of value) {
             const result = extractImage(item);
+
             if (result) return result;
         }
 
@@ -61,6 +62,7 @@ export const extractImage = (value: unknown): string | null => {
 
     for (const key of nestedKeys) {
         const result = extractImage(value[key]);
+
         if (result) return result;
     }
 
@@ -73,7 +75,7 @@ export const getPartLabel = (
         part?: string;
     },
     index: number,
-) => {
+): string => {
     return (
         part.label ||
         part.part ||

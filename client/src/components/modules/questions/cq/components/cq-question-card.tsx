@@ -13,12 +13,15 @@ type LegacyQuestion = {
     parts?: CQQuestion['parts'];
 };
 
-const CQQuestionCard = ({ question, index }: CQQuestionCardProps) => {
-    // Legacy JSON data
-    const legacyQuestion = question.question as LegacyQuestion;
+const CQQuestionCard = ({
+    question,
+    index,
+}: CQQuestionCardProps) => {
+    const legacyQuestion = question.question as LegacyQuestion | null;
 
-    // Prefer relational data, fallback to legacy JSON
-    const stimulus = question.stimulus ?? legacyQuestion?.stimulus ?? null;
+    // Prefer relational data, fallback to legacy JSON.
+    const stimulus =
+        question.stimulus ?? legacyQuestion?.stimulus ?? null;
 
     const parts =
         question.parts?.length > 0
@@ -28,24 +31,22 @@ const CQQuestionCard = ({ question, index }: CQQuestionCardProps) => {
     return (
         <article className="cq-question-card">
             <div className="cq-question-layout">
-                {/* Left: Question Number */}
                 <div className="cq-question-number">
                     {question.questionNo || index + 1}.
                 </div>
 
-                {/* Right: Question Content */}
                 <div className="cq-question-content">
-                    {/* Stimulus */}
                     {stimulus && (
                         <CQStimulus
                             stimulus={stimulus}
                             photoUrl={question.photoUrl}
-                            questionNo={question.questionNo}
+                            questionNo={question.questionNo || index + 1}
                         />
                     )}
 
-                    {/* Question Parts: GA, GHA, UMA, CHA, CHHA */}
-                    {parts.length > 0 && <CQQuestionParts parts={parts} />}
+                    {parts.length > 0 && (
+                        <CQQuestionParts parts={parts} />
+                    )}
                 </div>
             </div>
         </article>

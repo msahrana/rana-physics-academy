@@ -4,9 +4,15 @@ import { useState } from 'react';
 
 import type { CQQuestionPartsProps } from '../types';
 
+import { getPartLabel } from '../utils';
+
 const getContent = (value: unknown): string => {
     if (typeof value === 'string') {
         return value;
+    }
+
+    if (typeof value === 'number') {
+        return String(value);
     }
 
     if (
@@ -44,19 +50,29 @@ const CQQuestionParts = ({ parts }: CQQuestionPartsProps) => {
                     part.question ?? part.questionText,
                 );
 
-                const answerText = getContent(part.answer ?? part.answerText);
+                const answerText = getContent(
+                    part.answer ?? part.answerText,
+                );
 
                 const isAnswerVisible = !!visibleAnswers[key];
 
                 return (
-                    <div className="cq-part-row" key={key}>
-                        <div className="cq-part">
-                            <span className="cq-part-label">{part.label}</span>
-                            <p className="cq-part-text">{questionText}</p>
-                        </div>
+                    <div className="cq-part-wrapper" key={key}>
+                        <div className="cq-part-row">
+                            <div className="cq-part">
+                                <span className="cq-part-label">
+                                    {getPartLabel(
+                                        { label: part.label },
+                                        index,
+                                    )}
+                                </span>
 
-                        {answerText && (
-                            <>
+                                <p className="cq-part-text">
+                                    {questionText}
+                                </p>
+                            </div>
+
+                            {answerText && (
                                 <button
                                     type="button"
                                     className="cq-answer-toggle"
@@ -66,20 +82,16 @@ const CQQuestionParts = ({ parts }: CQQuestionPartsProps) => {
                                     {isAnswerVisible
                                         ? 'উত্তর লুকান'
                                         : 'উত্তর দেখুন'}
-
-                                    {/* <span aria-hidden="true">
-                                        {isAnswerVisible ? ' ▲' : ' ▼'}
-                                    </span> */}
                                 </button>
+                            )}
+                        </div>
 
-                                {isAnswerVisible && (
-                                    <div className="cq-part-answer">
-                                        <strong>উত্তর:</strong>
+                        {answerText && isAnswerVisible && (
+                            <div className="cq-part-answer">
+                                <strong>উত্তর:</strong>
 
-                                        <p>{answerText}</p>
-                                    </div>
-                                )}
-                            </>
+                                <p>{answerText}</p>
+                            </div>
                         )}
                     </div>
                 );

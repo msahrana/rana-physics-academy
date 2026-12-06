@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { BookOpen, ArrowRight } from 'lucide-react';
+
 type CQChapterCardProps = {
     chapterId: string;
     title: string;
@@ -11,23 +13,13 @@ const CQChapterCard = ({
     chapterId,
     title,
     questionCount,
+    courseSlug,
 }: CQChapterCardProps) => {
     return (
-        <div className="rounded-xl border bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+        <div className="rounded-xl border bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
             <div className="mb-4 flex items-center justify-between">
                 <span className="rounded-lg bg-blue-50 p-3 text-blue-600">
-                    <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        aria-hidden="true"
-                    >
-                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
-                    </svg>
+                    <BookOpen size={24} />
                 </span>
 
                 <span className="text-sm text-gray-500">
@@ -40,10 +32,11 @@ const CQChapterCard = ({
             </h3>
 
             <Link
-                href={`/courses/secondary-physics/cq/${chapterId}`}
+                href={`/courses/${courseSlug}/cq/${chapterId}`}
                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
             >
-                View All →
+                View All
+                <ArrowRight size={16} />
             </Link>
         </div>
     );

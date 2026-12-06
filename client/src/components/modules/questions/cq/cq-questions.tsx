@@ -3,6 +3,7 @@
 import { useSuspenseGetAllCQQuestions } from '@/hooks';
 
 import type { CQQuestion } from './types';
+
 import CQQuestionCard from './components/cq-question-card';
 
 import './cq-questions.css';
@@ -20,11 +21,14 @@ const CQQuestions = ({ chapterId }: CQQuestionsProps) => {
 
     const cqQuestions: CQQuestion[] = data?.data ?? [];
 
-    const chapterTitle = cqQuestions[0]?.chapter?.title ?? 'সৃজনশীল প্রশ্ন';
+    const chapterTitle =
+        cqQuestions[0]?.chapter?.title ?? 'সৃজনশীল প্রশ্ন';
 
     if (!cqQuestions.length) {
         return (
-            <div className="cq-empty">এই অধ্যায়ে কোনো প্রশ্ন পাওয়া যায়নি।</div>
+            <div className="cq-empty">
+                এই অধ্যায়ে কোনো সৃজনশীল প্রশ্ন পাওয়া যায়নি।
+            </div>
         );
     }
 

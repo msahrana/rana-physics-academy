@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -11,49 +12,69 @@ type CQChaptersProps = {
     courseSlug: string;
 };
 
+const COURSE_SLUG_MAP: Record<string, string> = {
+    'secondary-physics': 'ssc-physics',
+    'higher-secondary-physics-1st-paper': 'hsc-physics-1st-paper',
+    'higher-secondary-physics-2nd-paper': 'hsc-physics-2nd-paper',
+};
+
 export function CQChapters({ courseSlug }: CQChaptersProps) {
     const { data: chapterResponse } = useSuspenseGetAllChapters();
+
     const { data: cqResponse } = useSuspenseGetAllCQQuestions();
 
     const chapters = chapterResponse?.data ?? [];
     const questions = cqResponse?.data ?? [];
 
-    // Filter chapters by selected course
-    const courseChapters = chapters.filter(
-        (chapter) => chapter.course?.slug === courseSlug,
+    // Frontend slug থেকে Database slug নির্ধারণ
+    const databaseCourseSlug = COURSE_SLUG_MAP[courseSlug];
+
+    console.log('Received Course Slug:', courseSlug);
+console.log('Available Slugs:', Object.keys(COURSE_SLUG_MAP));
+
+    // নির্দিষ্ট Course-এর Chapter filter
+    const filteredChapters = chapters.filter(
+        (chapter) => chapter.course?.slug === databaseCourseSlug,
     );
 
     return (
         <section className="space-y-6">
+            {/* Header */}
             <div>
-                <h1 className="text-2xl font-bold">Creative Questions</h1>
+                <h1 className="text-2xl font-bold">
+                    সৃজনশীল প্রশ্ন (CQ)
+                </h1>
 
                 <p className="text-muted-foreground">
-                    Select a chapter to view all creative questions.
+                    আপনার পছন্দের অধ্যায় নির্বাচন করুন এবং সকল সৃজনশীল
+                    প্রশ্ন অনুশীলন করুন।
                 </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {courseChapters.map((chapter) => {
-                    const questionCount = questions.filter(
-                        (question) => question.chapterId === chapter.id,
-                    ).length;
+            {/* Chapter Cards */}
+            {filteredChapters.length > 0 ? (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {filteredChapters.map((chapter) => {
+                        const questionCount = questions.filter(
+                            (question) => question.chapterId === chapter.id,
+                        ).length;
 
-                    return (
-                        <CQChapterCard
-                            key={chapter.id}
-                            chapterId={chapter.id}
-                            title={chapter.title}
-                            questionCount={questionCount}
-                            courseSlug={courseSlug}
-                        />
-                    );
-                })}
-            </div>
-
-            {courseChapters.length === 0 && (
-                <p className="text-center text-muted-foreground">
-                    No chapters found for this course.
+                        return (
+                            <CQChapterCard
+                                key={chapter.id}
+                                chapterId={chapter.id}
+                                title={chapter.title}
+                                questionCount={questionCount}
+                                courseSlug={courseSlug}
+                            />
+                        );
+                    })}
+                </div>
+            ) : (
+                <p className="py-10 text-center text-muted-foreground">
+                    {databaseCourseSlug
+                        ? 'এই কোর্সের জন্য কোনো অধ্যায় পাওয়া যায়নি।'
+                        : 'এই কোর্সের Slug configuration পাওয়া যায়নি।'}
                 </p>
             )}
         </section>

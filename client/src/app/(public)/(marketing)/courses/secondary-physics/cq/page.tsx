@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+
 import { CQChapters } from '@/components/modules/questions/cq/cq-chapters';
 
 const skeletonItems = [
@@ -26,7 +27,7 @@ function CQChaptersSkeleton() {
 export default function CQPage() {
     return (
         <Suspense fallback={<CQChaptersSkeleton />}>
-            <CQChapters courseSlug="ssc-physics" />
+            <CQChapters courseSlug="secondary-physics" />
         </Suspense>
     );
 }
