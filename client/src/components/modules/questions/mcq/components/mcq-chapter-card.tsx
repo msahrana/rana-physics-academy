@@ -1,4 +1,5 @@
 import Link from 'next/link';
+
 import { BookOpen, ArrowRight } from 'lucide-react';
 
 type MCQChapterCardProps = {
@@ -12,29 +13,32 @@ const MCQChapterCard = ({
     chapterId,
     title,
     questionCount,
+    courseSlug,
 }: MCQChapterCardProps) => {
     return (
-        <article className="mcq-chapter-card">
-            <div className="mcq-chapter-card__header">
-                <div className="mcq-chapter-card__icon">
-                    <BookOpen size={22} strokeWidth={1.8} />
-                </div>
+        <div className="rounded-xl border bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+            <div className="mb-4 flex items-center justify-between">
+                <span className="rounded-lg bg-blue-50 p-3 text-blue-600">
+                    <BookOpen size={24} />
+                </span>
 
-                <span className="mcq-chapter-card__count">
+                <span className="text-sm text-gray-500">
                     {questionCount} Questions
                 </span>
             </div>
 
-            <h3 className="mcq-chapter-card__title">{title}</h3>
+            <h3 className="mb-4 text-lg font-semibold text-gray-800">
+                {title}
+            </h3>
 
             <Link
-                href={`/courses/secondary-physics/mcq/${chapterId}`}
-                className="mcq-chapter-card__link"
+                href={`/courses/${courseSlug}/mcq/${chapterId}`}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
             >
                 View All
-                <ArrowRight size={17} />
+                <ArrowRight size={16} />
             </Link>
-        </article>
+        </div>
     );
 };
 

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BookOpen, ArrowRight } from 'lucide-react';
+
 import type { IChapter } from '@/interface';
 
 export type ShortQuestionChapterCardProps = {
@@ -11,6 +12,7 @@ export type ShortQuestionChapterCardProps = {
 const ShortQuestionChapterCard = ({
     chapter,
     questionCount,
+    courseSlug,
 }: ShortQuestionChapterCardProps) => {
     return (
         <article className="short-question-chapter-card">
@@ -29,7 +31,7 @@ const ShortQuestionChapterCard = ({
             </h3>
 
             <Link
-                href={`/courses/secondary-physics/short-questions/${chapter.id}`}
+                href={`/courses/${courseSlug}/short-questions/${chapter.id}`}
                 className="short-question-chapter-card__link"
             >
                 সকল প্রশ্ন দেখুন

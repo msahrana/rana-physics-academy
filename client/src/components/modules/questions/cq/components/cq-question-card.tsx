@@ -13,15 +13,11 @@ type LegacyQuestion = {
     parts?: CQQuestion['parts'];
 };
 
-const CQQuestionCard = ({
-    question,
-    index,
-}: CQQuestionCardProps) => {
+const CQQuestionCard = ({ question, index }: CQQuestionCardProps) => {
     const legacyQuestion = question.question as LegacyQuestion | null;
 
     // Prefer relational data, fallback to legacy JSON.
-    const stimulus =
-        question.stimulus ?? legacyQuestion?.stimulus ?? null;
+    const stimulus = question.stimulus ?? legacyQuestion?.stimulus ?? null;
 
     const parts =
         question.parts?.length > 0
@@ -44,9 +40,7 @@ const CQQuestionCard = ({
                         />
                     )}
 
-                    {parts.length > 0 && (
-                        <CQQuestionParts parts={parts} />
-                    )}
+                    {parts.length > 0 && <CQQuestionParts parts={parts} />}
                 </div>
             </div>
         </article>

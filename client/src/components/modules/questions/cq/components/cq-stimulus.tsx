@@ -2,20 +2,12 @@ import Image from 'next/image';
 
 import type { CQStimulusProps } from '../types';
 
-import {
-    extractImage,
-    extractText,
-} from '../utils';
+import { extractImage, extractText } from '../utils';
 
-const CQStimulus = ({
-    stimulus,
-    photoUrl,
-    questionNo,
-}: CQStimulusProps) => {
+const CQStimulus = ({ stimulus, photoUrl, questionNo }: CQStimulusProps) => {
     const stimulusText = extractText(stimulus);
 
-    const stimulusImage =
-        photoUrl || extractImage(stimulus);
+    const stimulusImage = photoUrl || extractImage(stimulus);
 
     if (!stimulusText && !stimulusImage) {
         return null;
@@ -23,11 +15,7 @@ const CQStimulus = ({
 
     return (
         <div className="cq-stimulus">
-            {stimulusText && (
-                <p className="cq-stimulus-text">
-                    {stimulusText}
-                </p>
-            )}
+            {stimulusText && <p className="cq-stimulus-text">{stimulusText}</p>}
 
             {stimulusImage && (
                 <div className="cq-stimulus-image">

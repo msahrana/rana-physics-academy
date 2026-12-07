@@ -50,9 +50,7 @@ const CQQuestionParts = ({ parts }: CQQuestionPartsProps) => {
                     part.question ?? part.questionText,
                 );
 
-                const answerText = getContent(
-                    part.answer ?? part.answerText,
-                );
+                const answerText = getContent(part.answer ?? part.answerText);
 
                 const isAnswerVisible = !!visibleAnswers[key];
 
@@ -61,15 +59,10 @@ const CQQuestionParts = ({ parts }: CQQuestionPartsProps) => {
                         <div className="cq-part-row">
                             <div className="cq-part">
                                 <span className="cq-part-label">
-                                    {getPartLabel(
-                                        { label: part.label },
-                                        index,
-                                    )}
+                                    {getPartLabel({ label: part.label }, index)}
                                 </span>
 
-                                <p className="cq-part-text">
-                                    {questionText}
-                                </p>
+                                <p className="cq-part-text">{questionText}</p>
                             </div>
 
                             {answerText && (

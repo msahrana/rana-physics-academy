@@ -78,11 +78,12 @@ export type MCQStimulusProps = {
     questionNo: number;
 };
 
+// Reuse existing API query interface
+export type MCQQuestionQuery = IMCQQuestionQuery;
+
 export type MCQChapterCardProps = {
     chapterId: string;
     title: string;
     questionCount: number;
+    courseSlug: string;
 };
-
-// Reuse existing API query interface
-export type MCQQuestionQuery = IMCQQuestionQuery;

@@ -9,7 +9,8 @@ import ShortQuestionCard from './components/short-question-card';
 import type { ShortQuestion } from './types';
 
 type ShortQuestionsProps = {
-    chapterId?: string;
+    courseSlug: string;
+    chapterId: string;
 };
 
 const ShortQuestions = ({ chapterId }: ShortQuestionsProps) => {
@@ -19,13 +20,7 @@ const ShortQuestions = ({ chapterId }: ShortQuestionsProps) => {
 
     const questions = useMemo(() => {
         return allQuestions
-            .filter((question) => {
-                if (chapterId) {
-                    return question.chapterId === chapterId;
-                }
-
-                return true;
-            })
+            .filter((question) => question.chapterId === chapterId)
             .sort((a, b) => a.sortOrder - b.sortOrder);
     }, [allQuestions, chapterId]);
 
@@ -33,9 +28,11 @@ const ShortQuestions = ({ chapterId }: ShortQuestionsProps) => {
 
     return (
         <section className="short-questions pt-3">
+            {/* Header */}
             <div className="short-questions__header font-bold text-center">
                 <div>
                     <h2 className="text-3xl">{chapterTitle}</h2>
+
                     <p className="text-xl">সংক্ষিপ্ত প্রশ্ন ও উত্তর</p>
                 </div>
 
@@ -44,6 +41,7 @@ const ShortQuestions = ({ chapterId }: ShortQuestionsProps) => {
                 </span>
             </div>
 
+            {/* Questions */}
             {questions.length === 0 ? (
                 <div className="short-questions__empty">
                     এই অধ্যায়ে কোনো সংক্ষিপ্ত প্রশ্ন পাওয়া যায়নি।

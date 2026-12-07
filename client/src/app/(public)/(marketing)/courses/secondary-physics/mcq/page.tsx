@@ -26,7 +26,7 @@ function MCQChaptersSkeleton() {
 export default function MCQPage() {
     return (
         <Suspense fallback={<MCQChaptersSkeleton />}>
-            <MCQChapters courseSlug="ssc-physics" />
+            <MCQChapters courseSlug="secondary-physics" />
         </Suspense>
     );
 }

@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+
 import ShortQuestionChapters from '@/components/modules/questions/short-question/components/short-question-chapters';
 
 const skeletonItems = [

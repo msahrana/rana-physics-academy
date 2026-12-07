@@ -1,5 +1,6 @@
-
 'use client';
+
+import { useMemo } from 'react';
 
 import '../short-questions.css';
 
@@ -14,22 +15,34 @@ type ShortQuestionChaptersProps = {
     courseSlug: string;
 };
 
-const ShortQuestionChapters = ({
-    courseSlug,
-}: ShortQuestionChaptersProps) => {
-    // Get all chapters
+const ShortQuestionChapters = ({ courseSlug }: ShortQuestionChaptersProps) => {
     const { data: chapterResponse } = useSuspenseGetAllChapters();
 
-    // Get all short questions
     const { data: questionResponse } = useSuspenseGetAllShortQuestions();
 
     const allChapters = chapterResponse?.data ?? [];
     const questions = questionResponse?.data ?? [];
 
-    // Filter chapters by selected course
-    const chapters = allChapters.filter(
-        (chapter) => chapter.course?.slug === courseSlug,
-    );
+    // Filter and sort chapters by course
+    const chapters = useMemo(() => {
+        return allChapters
+            .filter((chapter) => chapter.course?.slug === courseSlug)
+            .sort((a, b) => a.chapterNo - b.chapterNo);
+    }, [allChapters, courseSlug]);
+
+    // Count questions chapter-wise
+    const questionCounts = useMemo(() => {
+        const counts = new Map<string, number>();
+
+        questions.forEach((question) => {
+            counts.set(
+                question.chapterId,
+                (counts.get(question.chapterId) ?? 0) + 1,
+            );
+        });
+
+        return counts;
+    }, [questions]);
 
     return (
         <section className="short-question-chapters">
@@ -40,34 +53,25 @@ const ShortQuestionChapters = ({
                     <p>আপনার পছন্দের অধ্যায় নির্বাচন করুন।</p>
                 </div>
 
-                <span>
-                    মোট {chapters.length} টি অধ্যায়
-                </span>
+                <span>মোট {chapters.length} টি অধ্যায়</span>
             </div>
 
             {/* Chapter Cards */}
             {chapters.length === 0 ? (
                 <div className="short-question-chapters__empty">
-                    কোনো অধ্যায় পাওয়া যায়নি।
+                    <h3>কোনো অধ্যায় পাওয়া যায়নি।</h3>
+                    <p>এই কোর্সে এখনো কোনো অধ্যায় যুক্ত করা হয়নি।</p>
                 </div>
             ) : (
                 <div className="short-question-chapters__grid">
-                    {chapters.map((chapter) => {
-                        // Count questions for this chapter
-                        const questionCount = questions.filter(
-                            (question) =>
-                                question.chapterId === chapter.id,
-                        ).length;
-
-                        return (
-                            <ShortQuestionChapterCard
-                                key={chapter.id}
-                                chapter={chapter}
-                                questionCount={questionCount}
-                                courseSlug={courseSlug}
-                            />
-                        );
-                    })}
+                    {chapters.map((chapter) => (
+                        <ShortQuestionChapterCard
+                            key={chapter.id}
+                            chapter={chapter}
+                            questionCount={questionCounts.get(chapter.id) ?? 0}
+                            courseSlug={courseSlug}
+                        />
+                    ))}
                 </div>
             )}
         </section>

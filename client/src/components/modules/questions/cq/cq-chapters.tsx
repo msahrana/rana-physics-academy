@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -30,7 +29,7 @@ export function CQChapters({ courseSlug }: CQChaptersProps) {
     const databaseCourseSlug = COURSE_SLUG_MAP[courseSlug];
 
     console.log('Received Course Slug:', courseSlug);
-console.log('Available Slugs:', Object.keys(COURSE_SLUG_MAP));
+    console.log('Available Slugs:', Object.keys(COURSE_SLUG_MAP));
 
     // নির্দিষ্ট Course-এর Chapter filter
     const filteredChapters = chapters.filter(
@@ -41,13 +40,11 @@ console.log('Available Slugs:', Object.keys(COURSE_SLUG_MAP));
         <section className="space-y-6">
             {/* Header */}
             <div>
-                <h1 className="text-2xl font-bold">
-                    সৃজনশীল প্রশ্ন (CQ)
-                </h1>
+                <h1 className="text-2xl font-bold">সৃজনশীল প্রশ্ন (CQ)</h1>
 
                 <p className="text-muted-foreground">
-                    আপনার পছন্দের অধ্যায় নির্বাচন করুন এবং সকল সৃজনশীল
-                    প্রশ্ন অনুশীলন করুন।
+                    আপনার পছন্দের অধ্যায় নির্বাচন করুন এবং সকল সৃজনশীল প্রশ্ন
+                    অনুশীলন করুন।
                 </p>
             </div>
 

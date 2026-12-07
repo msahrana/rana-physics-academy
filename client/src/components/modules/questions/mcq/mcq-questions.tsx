@@ -1,7 +1,4 @@
-
 'use client';
-
-import './mcq-questions.css';
 
 import { useState } from 'react';
 
@@ -11,22 +8,19 @@ import MCQQuestionCard from './components/mcq-question-card';
 
 import type { MCQQuestion, MCQQuestionQuery } from './types';
 
+import './mcq-questions.css';
+
 type MCQQuestionsProps = {
-    chapterId?: string;
-    stimulusId?: string;
+    chapterId: string;
 };
 
-const MCQQuestions = ({
-    chapterId,
-    stimulusId,
-}: MCQQuestionsProps) => {
+const MCQQuestions = ({ chapterId }: MCQQuestionsProps) => {
     const [page, setPage] = useState(1);
 
     const limit = 10;
 
     const query: MCQQuestionQuery = {
         chapterId,
-        stimulusId,
         page,
         limit,
         status: 'PUBLISHED',
@@ -34,11 +28,10 @@ const MCQQuestions = ({
 
     const { data: response } = useSuspenseGetAllMCQQuestions(query);
 
-    // Extract questions and pagination metadata
-    const questions: MCQQuestion[] = response.data.data ?? [];
-    const meta = response.data.meta;
+    const questions: MCQQuestion[] = response?.data?.data ?? [];
 
-    // Handle pagination
+    const meta = response?.data?.meta;
+
     const handlePageChange = (nextPage: number) => {
         setPage(nextPage);
 
@@ -53,12 +46,10 @@ const MCQQuestions = ({
             {/* Header */}
             <div className="mcq-questions__header">
                 <div>
-                    <h2 className="mcq-questions__title">
-                        MCQ প্রশ্নসমূহ
-                    </h2>
+                    <h2 className="mcq-questions__title">MCQ প্রশ্নসমূহ</h2>
 
                     <p className="mcq-questions__count">
-                        মোট {meta.total} টি প্রশ্ন
+                        মোট {meta?.total ?? 0} টি প্রশ্ন
                     </p>
                 </div>
             </div>
@@ -78,14 +69,12 @@ const MCQQuestions = ({
                 <div className="mcq-questions__empty">
                     <h3>কোনো প্রশ্ন পাওয়া যায়নি</h3>
 
-                    <p>
-                        এই অধ্যায়ে এখনো কোনো MCQ প্রশ্ন যুক্ত করা হয়নি।
-                    </p>
+                    <p>এই অধ্যায়ে এখনো কোনো MCQ প্রশ্ন যুক্ত করা হয়নি।</p>
                 </div>
             )}
 
             {/* Pagination */}
-            {meta.totalPages > 1 && (
+            {(meta?.totalPages ?? 0) > 1 && (
                 <div className="mcq-questions__pagination">
                     <button
                         type="button"
@@ -96,12 +85,12 @@ const MCQQuestions = ({
                     </button>
 
                     <span>
-                        {page} / {meta.totalPages}
+                        {page} / {meta?.totalPages}
                     </span>
 
                     <button
                         type="button"
-                        disabled={page >= meta.totalPages}
+                        disabled={page >= (meta?.totalPages ?? 1)}
                         onClick={() => handlePageChange(page + 1)}
                     >
                         পরবর্তী

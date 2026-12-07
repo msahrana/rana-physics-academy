@@ -1,54 +1,24 @@
 export type ShortQuestionContent = {
     type?: string;
-    content?: string;
+    content?: string | null;
     language?: string;
-};
+} | null;
 
 export type ShortQuestionChapter = {
     id: string;
     chapterNo: number;
     title: string;
+    course?: {
+        id: string;
+        title: string;
+        slug: string;
+    };
 };
 
 export type ShortQuestionCreator = {
     id: string;
     name?: string;
-};
-
-export type ShortQuestion = {
-    id: string;
-
-    question: ShortQuestionContent;
-    questionText: string | null;
-
-    answer: ShortQuestionContent | null;
-    answerText: string | null;
-
-    explanation: ShortQuestionContent | null;
-    explanationText: string | null;
-
-    difficulty: 'EASY' | 'MEDIUM' | 'HARD';
-    status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
-
-    isPremium: boolean;
-
-    source: string | null;
-    sourceYear: number | null;
-
-    sortOrder: number;
-    publishedAt: string | null;
-
-    photoUrl: string | null;
-
-    chapterId: string;
-    chapter: ShortQuestionChapter;
-
-    createdById: string | null;
-    createdBy: ShortQuestionCreator | null;
-
-    createdAt: string;
-    updatedAt: string;
-};
+} | null;
 
 export type ShortQuestionMeta = {
     page: number;
@@ -71,9 +41,34 @@ export interface IChapter {
     slug: string;
     chapterNo: number;
     courseId: string;
+
     course?: {
         id: string;
         title: string;
         slug: string;
     };
 }
+
+export type ShortQuestion = {
+    id: string;
+    chapterId: string;
+
+    question: ShortQuestionContent;
+    questionText?: string | null;
+
+    answer?: ShortQuestionContent;
+    answerText?: string | null;
+
+    explanation?: ShortQuestionContent;
+    explanationText?: string | null;
+
+    difficulty?: string;
+    status?: string;
+
+    isPremium: boolean;
+    sortOrder: number;
+    photoUrl?: string | null;
+
+    chapter?: ShortQuestionChapter;
+    createdBy?: ShortQuestionCreator;
+};

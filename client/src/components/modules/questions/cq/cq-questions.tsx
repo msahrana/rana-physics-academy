@@ -21,8 +21,7 @@ const CQQuestions = ({ chapterId }: CQQuestionsProps) => {
 
     const cqQuestions: CQQuestion[] = data?.data ?? [];
 
-    const chapterTitle =
-        cqQuestions[0]?.chapter?.title ?? 'সৃজনশীল প্রশ্ন';
+    const chapterTitle = cqQuestions[0]?.chapter?.title ?? 'সৃজনশীল প্রশ্ন';
 
     if (!cqQuestions.length) {
         return (

@@ -1,4 +1,6 @@
 import { Suspense } from 'react';
+
+import GlobalLoading from '@/app/loading';
 import ShortQuestions from '@/components/modules/questions/short-question/short-questions';
 
 interface PageProps {
@@ -7,28 +9,15 @@ interface PageProps {
     }>;
 }
 
-function ShortQuestionsSkeleton() {
-    return (
-        <div className="space-y-6">
-            {[1, 2, 3].map((item) => (
-                <div
-                    key={item}
-                    className="h-48 animate-pulse rounded-xl border bg-gray-100"
-                />
-            ))}
-        </div>
-    );
-}
-
 async function ShortChapterContent({ params }: PageProps) {
     const { chapterId } = await params;
 
-    return <ShortQuestions chapterId={chapterId} />;
+    return <ShortQuestions courseSlug="ssc-physics" chapterId={chapterId} />;
 }
 
 export default function ShortChapterPage({ params }: PageProps) {
     return (
-        <Suspense fallback={<ShortQuestionsSkeleton />}>
+        <Suspense fallback={<GlobalLoading />}>
             <ShortChapterContent params={params} />
         </Suspense>
     );
