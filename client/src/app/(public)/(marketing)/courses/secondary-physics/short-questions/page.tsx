@@ -26,7 +26,7 @@ function ShortChaptersSkeleton() {
 export default function ShortQuestionsPage() {
     return (
         <Suspense fallback={<ShortChaptersSkeleton />}>
-            <ShortQuestionChapters courseSlug="ssc-physics" />
+            <ShortQuestionChapters courseSlug="secondary-physics" />
         </Suspense>
     );
 }

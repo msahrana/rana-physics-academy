@@ -1,80 +1,87 @@
+
 'use client';
-
-import { useMemo } from 'react';
-
-import './short-questions.css';
 
 import {
     useSuspenseGetAllChapters,
     useSuspenseGetAllShortQuestions,
 } from '@/hooks';
+
 import ShortQuestionChapterCard from './components/short-question-chapter-card';
 
 type ShortQuestionChaptersProps = {
     courseSlug: string;
 };
 
-const ShortQuestionChapters = ({ courseSlug }: ShortQuestionChaptersProps) => {
+const COURSE_SLUG_MAP: Record<string, string> = {
+    'secondary-physics': 'ssc-physics',
+    'higher-secondary-physics-1st-paper': 'hsc-physics-1st-paper',
+    'higher-secondary-physics-2nd-paper': 'hsc-physics-2nd-paper',
+};
+
+export function ShortQuestionChapters({
+    courseSlug,
+}: ShortQuestionChaptersProps) {
     const { data: chapterResponse } = useSuspenseGetAllChapters();
 
-    const { data: questionResponse } = useSuspenseGetAllShortQuestions();
+    const { data: shortQuestionResponse } =
+        useSuspenseGetAllShortQuestions();
 
-    const allChapters = chapterResponse?.data ?? [];
-    const questions = questionResponse?.data ?? [];
+    const chapters = chapterResponse?.data ?? [];
+    const questions = shortQuestionResponse?.data ?? [];
 
-    // Filter and sort chapters by course
-    const chapters = useMemo(() => {
-        return allChapters
-            .filter((chapter) => chapter.course?.slug === courseSlug)
-            .sort((a, b) => a.chapterNo - b.chapterNo);
-    }, [allChapters, courseSlug]);
+    // Frontend slug থেকে Database slug নির্ধারণ
+    const databaseCourseSlug = COURSE_SLUG_MAP[courseSlug];
 
-    // Count questions chapter-wise
-    const questionCounts = useMemo(() => {
-        const counts = new Map<string, number>();
-
-        questions.forEach((question) => {
-            counts.set(
-                question.chapterId,
-                (counts.get(question.chapterId) ?? 0) + 1,
-            );
-        });
-
-        return counts;
-    }, [questions]);
+    // নির্দিষ্ট Course-এর Chapter filter
+    const filteredChapters = chapters
+        .filter(
+            (chapter) => chapter.course?.slug === databaseCourseSlug,
+        )
+        .sort((a, b) => a.chapterNo - b.chapterNo);
 
     return (
-        <section className="short-question-chapters">
+        <section className="space-y-6">
             {/* Header */}
-            <div className="short-question-chapters__header">
-                <div>
-                    <h2>অধ্যায়ভিত্তিক সংক্ষিপ্ত প্রশ্ন</h2>
-                    <p>আপনার পছন্দের অধ্যায় নির্বাচন করুন।</p>
-                </div>
+            <div>
+                <h1 className="text-2xl font-bold">
+                    সংক্ষিপ্ত প্রশ্ন (Short Questions)
+                </h1>
 
-                <span>মোট {chapters.length} টি অধ্যায়</span>
+                <p className="text-muted-foreground">
+                    আপনার পছন্দের অধ্যায় নির্বাচন করুন এবং সকল
+                    সংক্ষিপ্ত প্রশ্ন অনুশীলন করুন।
+                </p>
             </div>
 
             {/* Chapter Cards */}
-            {chapters.length === 0 ? (
-                <div className="short-question-chapters__empty">
-                    <h3>কোনো অধ্যায় পাওয়া যায়নি।</h3>
-                    <p>এই কোর্সে এখনো কোনো অধ্যায় যুক্ত করা হয়নি।</p>
+            {filteredChapters.length > 0 ? (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {filteredChapters.map((chapter) => {
+                        const questionCount = questions.filter(
+                            (question) =>
+                                question.chapterId === chapter.id,
+                        ).length;
+
+                        return (
+                            <ShortQuestionChapterCard
+                                key={chapter.id}
+                                chapterId={chapter.id}
+                                title={chapter.title}
+                                questionCount={questionCount}
+                                courseSlug={courseSlug}
+                            />
+                        );
+                    })}
                 </div>
             ) : (
-                <div className="short-question-chapters__grid">
-                    {chapters.map((chapter) => (
-                        <ShortQuestionChapterCard
-                            key={chapter.id}
-                            chapter={chapter}
-                            questionCount={questionCounts.get(chapter.id) ?? 0}
-                            courseSlug={courseSlug}
-                        />
-                    ))}
-                </div>
+                <p className="py-10 text-center text-muted-foreground">
+                    {databaseCourseSlug
+                        ? 'এই কোর্সের জন্য কোনো অধ্যায় পাওয়া যায়নি।'
+                        : 'এই কোর্সের Slug configuration পাওয়া যায়নি।'}
+                </p>
             )}
         </section>
     );
-};
+}
 
 export default ShortQuestionChapters;

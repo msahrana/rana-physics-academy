@@ -1,43 +1,44 @@
 import Link from 'next/link';
+
 import { BookOpen, ArrowRight } from 'lucide-react';
 
-import type { IChapter } from '@/interface';
-
-export type ShortQuestionChapterCardProps = {
-    chapter: IChapter;
+type ShortQuestionChapterCardProps = {
+    chapterId: string;
+    title: string;
     questionCount: number;
     courseSlug: string;
 };
 
 const ShortQuestionChapterCard = ({
-    chapter,
+    chapterId,
+    title,
     questionCount,
     courseSlug,
 }: ShortQuestionChapterCardProps) => {
     return (
-        <article className="short-question-chapter-card">
-            <div className="short-question-chapter-card__header">
-                <div className="short-question-chapter-card__icon">
-                    <BookOpen size={22} strokeWidth={1.8} />
-                </div>
+        <div className="rounded-xl border bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+            <div className="mb-4 flex items-center justify-between">
+                <span className="rounded-lg bg-blue-50 p-3 text-blue-600">
+                    <BookOpen size={24} />
+                </span>
 
-                <span className="short-question-chapter-card__count">
+                <span className="text-sm text-gray-500">
                     {questionCount} টি প্রশ্ন
                 </span>
             </div>
 
-            <h3 className="short-question-chapter-card__title">
-                {chapter.title}
+            <h3 className="mb-4 text-lg font-semibold text-gray-800">
+                {title}
             </h3>
 
             <Link
-                href={`/courses/${courseSlug}/short-questions/${chapter.id}`}
-                className="short-question-chapter-card__link"
+                href={`/courses/${courseSlug}/short-questions/${chapterId}`}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
             >
                 সকল প্রশ্ন দেখুন
-                <ArrowRight size={17} />
+                <ArrowRight size={16} />
             </Link>
-        </article>
+        </div>
     );
 };
 
