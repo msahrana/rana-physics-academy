@@ -4,9 +4,8 @@ import { useMemo } from 'react';
 
 import { useSuspenseGetAllShortQuestions } from '@/hooks';
 
-import ShortQuestionCard from './components/short-question-card';
-
 import type { ShortQuestion } from './types';
+import ShortQuestionCard from './components/short-question-question-card';
 
 type ShortQuestionsProps = {
     courseSlug: string;

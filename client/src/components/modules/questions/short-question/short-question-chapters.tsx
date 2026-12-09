@@ -2,14 +2,13 @@
 
 import { useMemo } from 'react';
 
-import '../short-questions.css';
+import './short-questions.css';
 
 import {
     useSuspenseGetAllChapters,
     useSuspenseGetAllShortQuestions,
 } from '@/hooks';
-
-import ShortQuestionChapterCard from './short-question-chapter-card';
+import ShortQuestionChapterCard from './components/short-question-chapter-card';
 
 type ShortQuestionChaptersProps = {
     courseSlug: string;
